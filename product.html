@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product | SWEEPORA</title>
+  <meta name="description" content="Traditional Indian broom details, price and specifications.">
+  <meta name="theme-color" content="#244D38">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/three@0.149.0/build/three.min.js" defer></script>
+  <script src="broom3d.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="product">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="container section">Please enable JavaScript to browse and shop on SWEEPORA.</p></noscript>
+
+    <div id="product-missing" class="container section" hidden>
+      <div class="empty">
+        <h1 class="h-page mb-2">Product not found</h1>
+        <p>The link may be incomplete or the product is no longer listed.</p>
+        <a class="btn btn--primary" href="shop.html">Shop All Brooms</a>
+      </div>
+      <h2 class="h-section my-8">Everyday Favorites</h2>
+      <div id="missing-grid" class="product-grid home-grid"></div>
+    </div>
+
+    <div id="buybar" class="buybar" aria-label="Quick add to cart" role="region">
+      <div class="buybar__info"><strong id="bar-name"></strong><span id="bar-price"></span></div>
+      <button id="bar-add" type="button" class="btn btn--primary">Add to Cart</button>
+    </div>
+
+    <div id="product-content">
+      <div class="container">
+        <nav id="crumbs" class="breadcrumb py-4" aria-label="Breadcrumb"></nav>
+        <div class="pdp">
+          <div class="gallery">
+            <div class="stage">
+              <button id="zoom" type="button" class="zoom" aria-label="Zoom product image" aria-pressed="false"></button>
+              <div id="p-viewer" class="viewer viewer--product" hidden>
+                <p class="viewer__hint" aria-hidden="true"><i data-lucide="rotate-3d"></i> Drag to rotate</p>
+                <div class="viewer__tools" id="p-tools">
+                  <button type="button" data-spin="-1" aria-label="Rotate left"><i data-lucide="rotate-ccw" aria-hidden="true"></i></button>
+                  <button type="button" data-spin="0" aria-label="Reset view"><i data-lucide="locate-fixed" aria-hidden="true"></i></button>
+                  <button type="button" data-spin="1" aria-label="Rotate right"><i data-lucide="rotate-cw" aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <button id="view-3d" type="button" class="stage__toggle" aria-pressed="false" hidden><i data-lucide="rotate-3d" aria-hidden="true"></i><span>View in 3D</span></button>
+            </div>
+            <div id="thumbs" class="thumbs" role="group" aria-label="Product images"></div>
+            <p class="note mt-2">Images are computer-rendered illustrations for this demo.</p>
+          </div>
+
+          <div class="summary">
+            <span id="p-badge" class="badge"></span>
+            <h1 id="p-name" class="h-page"></h1>
+            <div id="p-rating" class="summary__rating"></div>
+            <div id="p-price"></div>
+            <p class="note -mt-2!"><strong id="p-saving"></strong> · Demo price</p>
+            <p id="p-desc" class="lead"></p>
+            <ul id="p-highlights" class="ticks"></ul>
+            <div class="flex items-center gap-4"><span class="font-semibold">Quantity</span><div id="p-qty"></div></div>
+            <div class="buy-row">
+              <button id="p-add" type="button" class="btn btn--outline">Add to Cart</button>
+              <button id="p-buy" type="button" class="btn btn--primary">Buy Now</button>
+            </div>
+            <ul class="perks">
+              <li><i data-lucide="truck" aria-hidden="true"></i><span><strong>Free delivery</strong> on ₹499+</span></li>
+              <li><i data-lucide="indian-rupee" aria-hidden="true"></i><span><strong>Clear pricing</strong> with MRP</span></li>
+              <li><i data-lucide="shopping-bag" aria-hidden="true"></i><span><strong>Bag saved</strong> on this device</span></li>
+            </ul>
+            <form id="pin-form" class="pin" novalidate>
+              <label for="pin-input" class="font-semibold">Check delivery to your PIN code</label>
+              <div class="pin__row">
+                <input id="pin-input" class="input" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit PIN code" aria-describedby="pin-input-error">
+                <button type="submit" class="btn btn--primary">Check</button>
+              </div>
+              <p id="pin-input-error" class="error mt-2" role="alert"></p>
+              <p id="pin-result" class="pin__result" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <section class="section section--white" aria-label="Product information">
+        <div class="container">
+          <div class="tabs" role="tablist" aria-label="Product information">
+            <button type="button" role="tab" id="t-details" aria-controls="tab-details" aria-selected="true">Product Details</button>
+            <button type="button" role="tab" id="t-specs" aria-controls="tab-specs" aria-selected="false" tabindex="-1">Specifications</button>
+            <button type="button" role="tab" id="t-ship" aria-controls="tab-shipping" aria-selected="false" tabindex="-1">Shipping Information</button>
+            <button type="button" role="tab" id="t-returns" aria-controls="tab-returns" aria-selected="false" tabindex="-1">Returns Information</button>
+          </div>
+          <div id="tab-details" class="tab-panel" role="tabpanel" aria-labelledby="t-details" tabindex="0"></div>
+          <div id="tab-specs" class="tab-panel" role="tabpanel" aria-labelledby="t-specs" tabindex="0" hidden></div>
+          <div id="tab-shipping" class="tab-panel" role="tabpanel" aria-labelledby="t-ship" tabindex="0" hidden>
+            <p>Orders below ₹499 carry a ₹49 delivery charge. Orders of ₹499 or more ship free.</p>
+            <p>This is a demo store: delivery areas and timelines are not set up, and nothing is shipped.</p>
+          </div>
+          <div id="tab-returns" class="tab-panel" role="tabpanel" aria-labelledby="t-returns" tabindex="0" hidden>
+            <p>A returns policy has not been finalised for this demo. The return window, condition requirements and refund method will be published before launch.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="fbt-title">
+        <div class="container">
+          <div class="panel">
+            <h2 id="fbt-title">Frequently Bought Together</h2>
+            <p class="note mb-4">Suggested pairings for this demo. Each item is charged at its own price.</p>
+            <div class="fbt">
+              <ul id="fbt-list"></ul>
+              <div class="fbt__total">
+                <p>Selected total: <strong id="fbt-total"></strong></p>
+                <button id="fbt-add" type="button" class="btn btn--primary">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section pt-0!" aria-labelledby="related-title">
+        <div class="container">
+          <div class="section-head"><h2 id="related-title" class="h-section">You May Also Like</h2></div>
+          <div id="related-grid" class="product-grid home-grid"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

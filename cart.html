@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Shopping Bag | SWEEPORA</title>
+  <meta name="description" content="Review your SWEEPORA shopping bag.">
+  <meta name="theme-color" content="#244D38">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="container section">Please enable JavaScript to browse and shop on SWEEPORA.</p></noscript>
+
+    <div class="container section--tight">
+      <ol class="steps" aria-label="Checkout progress">
+        <li aria-current="step"><span>1</span>Bag</li>
+        <li><span>2</span>Details &amp; payment</li>
+        <li><span>3</span>Confirmation</li>
+      </ol>
+      <h1 id="cart-heading" class="h-page" tabindex="-1">Your Shopping Bag</h1>
+      <p id="cart-count-label" class="note mb-6"></p>
+
+      <div id="cart-filled" hidden>
+        <div class="cart-layout">
+          <div class="min-w-0">
+            <div class="panel ship">
+              <p id="ship-message" role="status"></p>
+              <progress id="ship-bar" max="499" value="0" aria-label="Progress towards free delivery"></progress>
+              <div id="ship-suggest"></div>
+            </div>
+            <div class="panel"><ul id="cart-lines"></ul></div>
+            <a class="text-link mt-3" href="shop.html">← Continue shopping</a>
+          </div>
+          <aside class="panel cart-aside" aria-label="Order summary">
+            <h2>Order Summary</h2>
+            <dl id="summary-rows" class="totals"></dl>
+            <p id="cart-saving" class="saving-banner"></p>
+            <a class="btn btn--primary btn--block mt-4" href="checkout.html">Proceed to Checkout</a>
+            <p class="note mt-3 text-center">Demo checkout. No payment is taken.</p>
+          </aside>
+        </div>
+        <section id="upsell-section" class="mt-14" aria-labelledby="upsell-title">
+          <div class="section-head"><h2 id="upsell-title" class="h-section">Add Another Essential</h2></div>
+          <div id="upsell-grid" class="product-grid home-grid"></div>
+        </section>
+      </div>
+
+      <div id="cart-bar" class="buybar" role="region" aria-label="Checkout" hidden>
+        <div class="buybar__info"><strong id="cart-bar-total"></strong><span id="cart-bar-count"></span></div>
+        <a class="btn btn--primary" href="checkout.html">Checkout</a>
+      </div>
+
+      <div id="cart-empty" hidden>
+        <div class="empty">
+          <h2>Your bag is empty</h2>
+          <p>Pick a jharru for your home and it will appear here.</p>
+          <a class="btn btn--primary" href="shop.html">Continue Shopping</a>
+        </div>
+        <section class="mt-14" aria-labelledby="empty-title">
+          <div class="section-head"><h2 id="empty-title" class="h-section">Recommended for You</h2></div>
+          <div id="empty-grid" class="product-grid home-grid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

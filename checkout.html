@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout (Demo) | SWEEPORA</title>
+  <meta name="description" content="Frontend-only demo checkout. No real order or payment is created.">
+  <meta name="theme-color" content="#244D38">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="container section">Please enable JavaScript to browse and shop on SWEEPORA.</p></noscript>
+
+    <div class="container section--tight">
+      <div id="checkout-heading-block">
+        <h1 class="h-page">Checkout</h1>
+        <p class="demo-banner mt-3 mb-6"><strong>Demo checkout:</strong> no order is placed and no payment is processed. Please use made-up details.</p>
+      </div>
+
+      <div id="checkout-empty" class="empty" hidden>
+        <h2>Your bag is empty</h2>
+        <p>Add a product before checking out.</p>
+        <a class="btn btn--primary" href="shop.html">Shop All Brooms</a>
+      </div>
+
+      <div id="checkout-content" class="cart-layout" hidden>
+        <form id="checkout-form" class="min-w-0 grid gap-5" novalidate>
+          <section class="panel" aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact Information</h2>
+            <div class="form-grid">
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input class="input" id="email" name="email" required aria-describedby="email-error" type="email" autocomplete="email" maxlength="120">
+                  <p class="error" id="email-error"></p>
+                </div>
+                <div class="field">
+                  <label for="mobile">Mobile number</label>
+                  <input class="input" id="mobile" name="mobile" required aria-describedby="mobile-error" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10-digit mobile">
+                  <p class="error" id="mobile-error"></p>
+                </div>
+            </div>
+          </section>
+          <section class="panel" aria-labelledby="address-title">
+            <h2 id="address-title">Delivery Address</h2>
+            <div class="form-grid">
+                <div class="field span-2">
+                  <label for="fullname">Full name</label>
+                  <input class="input" id="fullname" name="fullname" required aria-describedby="fullname-error" type="text" autocomplete="name" maxlength="80">
+                  <p class="error" id="fullname-error"></p>
+                </div>
+                <div class="field span-2">
+                  <label for="address">Address</label>
+                  <textarea class="input" id="address" name="address" required aria-describedby="address-error" rows="3" autocomplete="street-address" maxlength="250" placeholder="House / flat no., street, area, landmark"></textarea>
+                  <p class="error" id="address-error"></p>
+                </div>
+                <div class="field">
+                  <label for="city">City</label>
+                  <input class="input" id="city" name="city" required aria-describedby="city-error" type="text" autocomplete="address-level2" maxlength="60">
+                  <p class="error" id="city-error"></p>
+                </div>
+                <div class="field">
+                  <label for="state">State</label>
+                  <select class="input" id="state" name="state" required aria-describedby="state-error" autocomplete="address-level1"><option value="">Select state / UT</option></select>
+                  <p class="error" id="state-error"></p>
+                </div>
+                <div class="field">
+                  <label for="pincode">PIN code</label>
+                  <input class="input" id="pincode" name="pin" required aria-describedby="pincode-error" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6">
+                  <p class="error" id="pincode-error"></p>
+                </div>
+            </div>
+          </section>
+          <section class="panel" aria-labelledby="pay-title">
+            <h2 id="pay-title">Payment Method</h2>
+            <div class="pay" role="radiogroup" aria-labelledby="pay-title"><label><input type="radio" name="payment" value="UPI" checked><span><strong>UPI</strong><small>Demo option. No UPI ID is requested.</small></span></label><label><input type="radio" name="payment" value="Cash on Delivery"><span><strong>Cash on Delivery</strong><small>Demo option. Availability is not confirmed.</small></span></label><label><input type="radio" name="payment" value="Credit / Debit Card"><span><strong>Credit / Debit Card</strong><small>Demo option. No card details are collected.</small></span></label></div>
+            <p id="payment-error" class="error mt-2"></p>
+          </section>
+          <p id="form-status" class="error" role="alert"></p>
+          <button id="place-order" type="submit" class="btn btn--primary btn--block">Place Demo Order</button>
+        </form>
+        <aside class="panel cart-aside" aria-label="Order summary">
+          <h2>Order Summary</h2>
+          <ul id="order-items" class="order-items mb-3"></ul>
+          <dl id="summary-rows" class="totals"></dl>
+          <a class="text-link mt-2" href="cart.html">Edit bag</a>
+        </aside>
+      </div>
+
+      <section id="order-confirmation" class="confirm panel" aria-labelledby="confirm-heading" hidden>
+        <p class="eyebrow">Demo order confirmation</p>
+        <h1 id="confirm-heading" class="h-page my-3" tabindex="-1">Thank you, <span id="confirm-name"></span></h1>
+        <dl class="totals">
+          <div><dt>Demo order ID</dt><dd id="confirm-id"></dd></div>
+          <div><dt>Payment option chosen</dt><dd id="confirm-method"></dd></div>
+          <div class="is-total"><dt>Order total</dt><dd id="confirm-total"></dd></div>
+        </dl>
+        <p class="demo-banner">No actual order or payment was created. Nothing will be shipped or charged. Your bag has been cleared.</p>
+        <a class="btn btn--primary mt-5" href="shop.html">Continue Shopping</a>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

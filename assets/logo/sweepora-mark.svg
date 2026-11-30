@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SWEEPORA mark">
+  <circle cx="32" cy="32" r="32" fill="#244D38"/>
+  <g stroke="#DDA96A" stroke-width="2.6" stroke-linecap="round" fill="none">
+    <path d="M32 10v18"/>
+    <path d="M30 31C27 39 21 46 15 50M31 31c-1 9-4 16-8 21M32 31v23M33 31c1 9 4 16 8 21M34 31c3 8 9 15 15 19"/>
+  </g>
+  <rect x="26" y="26" width="12" height="7" rx="2" fill="#F5F0E7"/>
+</svg>
