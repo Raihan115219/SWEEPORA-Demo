@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
@@ -25,26 +25,22 @@
     <noscript><p class="container section">Please enable JavaScript to browse and shop on SWEEPORA.</p></noscript>
 
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__grid">
+      <div class="hero__panel on-dark">
+        <p class="hero__word" aria-hidden="true">JHARRU</p>
+
         <div class="hero__copy">
-          <p class="eyebrow">Thoughtfully made for Indian homes</p>
-          <h1 id="hero-title" class="hero__title">Clean Spaces.<br><em>Better Living.</em></h1>
-          <p class="lead">Traditional Indian brooms, thoughtfully selected for your everyday cleaning needs.</p>
+          <p class="hero__pill">Thoughtfully made for Indian homes</p>
+          <h1 id="hero-title" class="hero__title">Clean Spaces. <span>Better Living.</span></h1>
+          <p class="hero__lead">Traditional Indian brooms, thoughtfully selected for your everyday cleaning needs.</p>
           <div class="hero__cta">
-            <a class="btn btn--primary" href="shop.html">Shop All Brooms <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-            <a class="btn btn--outline" href="#our-story">Explore Our Story</a>
+            <a class="btn btn--sand" href="shop.html">Shop All Brooms <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn--ghost" href="#our-story">Explore Our Story</a>
           </div>
-          <dl class="hero__facts">
-            <div><dt>Starting at</dt><dd id="hero-from">₹149</dd></div>
-            <div><dt>Free delivery</dt><dd>₹499+</dd></div>
-            <div><dt>Styles &amp; packs</dt><dd id="hero-count">8</dd></div>
-          </dl>
           <p class="hero__trust">Everyday essentials. Delivered to your door.</p>
         </div>
 
         <div class="hero__stage">
           <div class="hero__halo" aria-hidden="true"></div>
-          <p class="hero__word" aria-hidden="true">Jharru</p>
           <div id="hero-viewer" class="viewer">
             <img class="viewer__fallback" src="assets/images/premium-grass-jharru.webp" alt="Traditional Indian grass broom with a green wrapped handle" data-fallback="Premium Grass Jharru" width="1000" height="1250" fetchpriority="high">
             <p class="viewer__hint" aria-hidden="true"><i data-lucide="rotate-3d"></i> Drag to rotate</p>
@@ -54,14 +50,25 @@
             <button type="button" data-spin="0" aria-label="Reset view"><i data-lucide="locate-fixed" aria-hidden="true"></i></button>
             <button type="button" data-spin="1" aria-label="Rotate right"><i data-lucide="rotate-cw" aria-hidden="true"></i></button>
           </div>
-          <a id="hero-card" class="hero__card" href="product.html?id=premium-grass-jharru" aria-live="polite"></a>
           <div id="hero-variants" class="hero__variants" role="group" aria-label="Choose a broom to view in 3D" hidden></div>
+        </div>
+
+        <div class="hero__side">
+          <a id="hero-card" class="hero__card" href="product.html?id=premium-grass-jharru" aria-live="polite"></a>
+          <dl class="hero__facts">
+            <div><dt>Starting at</dt><dd id="hero-from">₹149</dd></div>
+            <div><dt>Free delivery</dt><dd>₹499+</dd></div>
+            <div><dt>Styles &amp; packs</dt><dd id="hero-count">8</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section class="trust" aria-label="Why shop with SWEEPORA">
-      <ul class="container"><li><i data-lucide="house" aria-hidden="true"></i>Made for Indian Homes</li><li><i data-lucide="check-circle" aria-hidden="true"></i>Carefully Selected Products</li><li><i data-lucide="lock" aria-hidden="true"></i>Secure Checkout</li><li><i data-lucide="headphones" aria-hidden="true"></i>Easy Customer Support</li></ul>
+    <section class="ticker" aria-label="Why shop with SWEEPORA">
+      <div class="ticker__track">
+        <ul><li><i data-lucide="house" aria-hidden="true"></i>Made for Indian Homes</li><li><i data-lucide="badge-check" aria-hidden="true"></i>Carefully Selected Products</li><li><i data-lucide="lock" aria-hidden="true"></i>Secure Checkout</li><li><i data-lucide="headphones" aria-hidden="true"></i>Easy Customer Support</li></ul>
+        <ul aria-hidden="true"><li><i data-lucide="house" aria-hidden="true"></i>Made for Indian Homes</li><li><i data-lucide="badge-check" aria-hidden="true"></i>Carefully Selected Products</li><li><i data-lucide="lock" aria-hidden="true"></i>Secure Checkout</li><li><i data-lucide="headphones" aria-hidden="true"></i>Easy Customer Support</li></ul>
+      </div>
     </section>
 
     <section class="section section--lg" aria-labelledby="cat-title">
@@ -71,25 +78,30 @@
           <a class="text-link" href="shop.html">Browse the full range</a>
         </div>
         <div class="category-grid">
-          <a class="category" href="shop.html?category=everyday" data-reveal>
-            <img src="assets/images/classic-phool-jharru-scene.webp" alt="Natural grass broom leaning against a beige wall" data-fallback="Everyday Brooms" width="1000" height="1250" loading="lazy">
-            <div class="category__text"><h3>Everyday Brooms</h3><p>Grass brooms for daily floor sweeping.</p><span>Shop now <i data-lucide="arrow-up-right" aria-hidden="true"></i></span></div>
+          <a class="category category--everyday" href="shop.html?category=everyday" data-reveal>
+            <div class="category__text"><h3>Everyday Brooms</h3><p>Grass brooms for daily floor sweeping.</p></div>
+            <span class="category__go" aria-hidden="true">↗</span>
+            <img src="assets/images/classic-phool-jharru.webp" alt="Natural grass broom" data-fallback="Everyday Brooms" width="1000" height="1250" loading="lazy">
           </a>
-          <a class="category" href="shop.html?category=premium" data-reveal>
-            <img src="assets/images/premium-grass-jharru-scene.webp" alt="Premium grass broom with a green handle leaning against a beige wall" data-fallback="Premium Brooms" width="1000" height="1250" loading="lazy">
-            <div class="category__text"><h3>Premium Brooms</h3><p>Selected grass with a wrapped handle.</p><span>Shop now <i data-lucide="arrow-up-right" aria-hidden="true"></i></span></div>
+          <a class="category category--premium" href="shop.html?category=premium" data-reveal>
+            <div class="category__text"><h3>Premium Brooms</h3><p>Selected grass with a wrapped handle.</p></div>
+            <span class="category__go" aria-hidden="true">↗</span>
+            <img src="assets/images/premium-grass-jharru.webp" alt="Premium grass broom with a green handle" data-fallback="Premium Brooms" width="1000" height="1250" loading="lazy">
           </a>
-          <a class="category" href="shop.html?category=natural" data-reveal>
-            <img src="assets/images/coconut-leaf-jharru-scene.webp" alt="Coconut leaf broom leaning against a beige wall" data-fallback="Natural Brooms" width="1000" height="1250" loading="lazy">
-            <div class="category__text"><h3>Natural Brooms</h3><p>Traditional coconut leaf brooms.</p><span>Shop now <i data-lucide="arrow-up-right" aria-hidden="true"></i></span></div>
+          <a class="category category--natural" href="shop.html?category=natural" data-reveal>
+            <div class="category__text"><h3>Natural Brooms</h3><p>Traditional coconut leaf brooms.</p></div>
+            <span class="category__go" aria-hidden="true">↗</span>
+            <img src="assets/images/coconut-leaf-jharru.webp" alt="Coconut leaf broom" data-fallback="Natural Brooms" width="1000" height="1250" loading="lazy">
           </a>
-          <a class="category" href="shop.html?category=convenience" data-reveal>
-            <img src="assets/images/long-handle-jharru-scene.webp" alt="Long handle grass broom leaning against a beige wall" data-fallback="Long Handle Brooms" width="1000" height="1250" loading="lazy">
-            <div class="category__text"><h3>Long Handle Brooms</h3><p>Extended reach while you clean.</p><span>Shop now <i data-lucide="arrow-up-right" aria-hidden="true"></i></span></div>
+          <a class="category category--convenience" href="shop.html?category=convenience" data-reveal>
+            <div class="category__text"><h3>Long Handle Brooms</h3><p>Extended reach while you clean.</p></div>
+            <span class="category__go" aria-hidden="true">↗</span>
+            <img src="assets/images/long-handle-jharru.webp" alt="Long handle grass broom" data-fallback="Long Handle Brooms" width="1000" height="1250" loading="lazy">
           </a>
-          <a class="category" href="shop.html?category=combos" data-reveal>
-            <img src="assets/images/family-cleaning-combo-scene.webp" alt="Three brooms arranged together as a combo" data-fallback="Cleaning Combos" width="1000" height="1250" loading="lazy">
-            <div class="category__text"><h3>Cleaning Combos</h3><p>Two and three piece household packs.</p><span>Shop now <i data-lucide="arrow-up-right" aria-hidden="true"></i></span></div>
+          <a class="category category--combos" href="shop.html?category=combos" data-reveal>
+            <div class="category__text"><h3>Cleaning Combos</h3><p>Two and three piece household packs.</p></div>
+            <span class="category__go" aria-hidden="true">↗</span>
+            <img src="assets/images/family-cleaning-combo.webp" alt="Three brooms in a combo pack" data-fallback="Cleaning Combos" width="1000" height="1250" loading="lazy">
           </a>
         </div>
       </div>
@@ -119,7 +131,7 @@
       </div>
     </section>
 
-    <section class="combo on-dark" aria-labelledby="combo-title">
+    <section class="combo" aria-labelledby="combo-title">
       <div class="container combo__grid">
         <a class="combo__media" href="product.html?id=family-cleaning-combo" data-reveal>
           <img class="fit-contain" src="assets/images/family-cleaning-combo.webp" alt="Family Cleaning Combo Pack: three mixed natural brooms" data-fallback="Family Cleaning Combo Pack" width="1000" height="1250" loading="lazy">
@@ -131,14 +143,14 @@
           <div id="combo-price"></div>
           <p id="combo-saving" class="combo__saving"></p>
           <div class="combo__cta">
-            <a class="btn btn--sand" href="product.html?id=family-cleaning-combo">Shop Family Combo</a>
-            <button type="button" class="btn btn--ghost" data-add="family-cleaning-combo">Add to Cart</button>
+            <a class="btn btn--primary" href="product.html?id=family-cleaning-combo">Shop Family Combo</a>
+            <button type="button" class="btn btn--outline" data-add="family-cleaning-combo">Add to Cart</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--white section--lg" aria-labelledby="value-title">
+    <section class="section section--dark section--lg on-dark" aria-labelledby="value-title">
       <div class="container">
         <div class="section-head" data-reveal><h2 id="value-title" class="h-section">Simple Tools.<br>Thoughtfully Chosen.</h2></div>
         <div class="values">
@@ -191,7 +203,7 @@
 
     <section class="section section--lg" aria-labelledby="news-title">
       <div class="container">
-        <div class="newsletter" data-reveal>
+        <div class="newsletter on-dark" data-reveal>
           <h2 id="news-title" class="h-section">Good Things for Your Home</h2>
           <p class="lead mx-auto mt-3">Occasional updates on new brooms and combo packs.</p>
           <form id="newsletter-form" novalidate>
@@ -200,7 +212,7 @@
               <input class="input" id="newsletter-email" type="email" autocomplete="email" maxlength="120" placeholder="Your email address" aria-describedby="newsletter-email-error">
               <p class="error" id="newsletter-email-error" role="alert"></p>
             </div>
-            <button class="btn btn--primary self-start" type="submit">Subscribe</button>
+            <button class="btn btn--sand self-start" type="submit">Subscribe</button>
           </form>
           <p id="newsletter-success" class="success" role="status"></p>
         </div>

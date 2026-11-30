@@ -28,7 +28,7 @@ sweepora-demo/
 ## Run locally
 
 No npm install and no build step. An internet connection is needed for Tailwind CSS
-(browser CDN), Lucide icons, Google Fonts and Three.js.
+(browser CDN), Lucide icons, Google Fonts (Poppins) and Three.js.
 
 1. Open `index.html` in a modern browser, **or**
 2. Run a small local server (recommended, because some browsers restrict `localStorage`

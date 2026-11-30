@@ -302,8 +302,8 @@
         ${ratingHTML(p)}
         ${priceHTML(p)}
         <div class="card__actions">
-          <button type="button" class="btn btn--primary btn--block" data-add="${p.id}" aria-label="Add ${p.name} to bag">Add to Cart</button>
-          <a class="text-link" href="${productURL(p)}" aria-label="View details of ${p.name}">View Details</a>
+          <button type="button" class="btn btn--primary" data-add="${p.id}" aria-label="Add ${p.name} to bag">Add to Cart</button>
+          <a class="card__view" href="${productURL(p)}" aria-label="View details of ${p.name}" title="View details"><span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </article>`;
